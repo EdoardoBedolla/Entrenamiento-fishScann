@@ -1,0 +1,2 @@
+Esta carpeta contiene los programas necesarios para el entrenamiento y códigos para probar el modelo de clasificación de 4 especies de pescado, por su nivel de frescura
+Tono: debe ser académico y documentado para poder incluirlo en mi reporte de TT

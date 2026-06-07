@@ -1,0 +1,1341 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root {
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f7f7f5;
+  --color-background-tertiary: #efeeea;
+  --color-text-primary: #1f1f1c;
+  --color-text-secondary: #5b5b56;
+  --color-text-muted: #8a8a83;
+  --color-border-subtle: rgba(0, 0, 0, 0.10);
+  --color-border-medium: rgba(0, 0, 0, 0.18);
+  --color-accent: #c2410c;
+  --color-accent-soft: rgba(194, 65, 12, 0.10);
+  --color-success: #15803d;
+  --color-success-soft: rgba(21, 128, 61, 0.10);
+  --color-warning: #a16207;
+  --color-warning-soft: rgba(161, 98, 7, 0.10);
+  --color-danger: #b91c1c;
+  --color-danger-soft: rgba(185, 28, 28, 0.10);
+  --color-code-bg: #f4f3ef;
+  --color-code-text: #1f1f1c;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background-primary: #1c1c1a;
+    --color-background-secondary: #232321;
+    --color-background-tertiary: #2c2c29;
+    --color-text-primary: #ececea;
+    --color-text-secondary: #b5b5b0;
+    --color-text-muted: #7f7f7a;
+    --color-border-subtle: rgba(255, 255, 255, 0.08);
+    --color-border-medium: rgba(255, 255, 255, 0.16);
+    --color-accent: #fb923c;
+    --color-accent-soft: rgba(251, 146, 60, 0.14);
+    --color-success: #4ade80;
+    --color-success-soft: rgba(74, 222, 128, 0.12);
+    --color-warning: #facc15;
+    --color-warning-soft: rgba(250, 204, 21, 0.12);
+    --color-danger: #f87171;
+    --color-danger-soft: rgba(248, 113, 113, 0.14);
+    --color-code-bg: #161614;
+    --color-code-text: #ececea;
+  }
+}
+* { box-sizing: border-box; }
+body, .temario-root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  background: var(--color-background-primary);
+  margin: 0;
+  padding: 0;
+}
+.temario-root { padding: 24px; max-width: 1180px; margin: 0 auto; }
+.header {
+  border-bottom: 0.5px solid var(--color-border-subtle);
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+}
+.header h1 {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.01em;
+}
+.header .subtitle {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+.tabs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 22px;
+  border-bottom: 0.5px solid var(--color-border-subtle);
+  padding-bottom: 0;
+}
+.tab-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tab-btn:hover { color: var(--color-text-primary); }
+.tab-btn.active {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+  font-weight: 500;
+}
+.tab-btn i { font-size: 16px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.tab-panel h2 {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.01em;
+}
+.tab-panel .panel-intro {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-bottom: 20px;
+  max-width: 780px;
+}
+.card {
+  border: 0.5px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-background-primary);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.card-header h3 {
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0;
+  flex: 1;
+  letter-spacing: -0.005em;
+}
+.card-header i { font-size: 18px; color: var(--color-accent); }
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 0.5px solid var(--color-border-medium);
+  letter-spacing: 0.01em;
+}
+.badge-basic { color: var(--color-success); background: var(--color-success-soft); border-color: transparent; }
+.badge-intermediate { color: var(--color-warning); background: var(--color-warning-soft); border-color: transparent; }
+.badge-advanced { color: var(--color-danger); background: var(--color-danger-soft); border-color: transparent; }
+pre.code-block {
+  background: var(--color-code-bg);
+  color: var(--color-code-text);
+  border: 0.5px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-x: auto;
+  margin: 10px 0 12px 0;
+}
+pre.code-block code { font-family: inherit; }
+.explain { font-size: 13px; color: var(--color-text-primary); margin-bottom: 8px; }
+.explain ul { margin: 6px 0 6px 0; padding-left: 20px; }
+.explain li { margin-bottom: 3px; }
+.reason {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  border-left: 2px solid var(--color-accent);
+  background: var(--color-accent-soft);
+  padding: 8px 12px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 12px 0;
+}
+.reason strong { color: var(--color-text-primary); font-weight: 500; }
+.question {
+  margin-top: 12px;
+  border: 0.5px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  background: var(--color-background-secondary);
+}
+.question-prompt {
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.question-prompt i { color: var(--color-accent); }
+.question-toggle {
+  background: transparent;
+  border: 0.5px solid var(--color-border-medium);
+  color: var(--color-text-primary);
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 6px;
+}
+.question-toggle:hover { background: var(--color-background-tertiary); }
+.question-answer {
+  display: none;
+  margin-top: 8px;
+  padding: 10px;
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+.question-answer.visible { display: block; }
+.note {
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin-top: 6px;
+}
+table.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin: 10px 0 12px 0;
+}
+table.compare th, table.compare td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 0.5px solid var(--color-border-subtle);
+  vertical-align: top;
+}
+table.compare th {
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background: var(--color-background-secondary);
+}
+.kv-grid {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 6px 14px;
+  font-size: 13px;
+  margin: 10px 0;
+}
+.kv-grid dt { color: var(--color-text-secondary); font-weight: 400; }
+.kv-grid dd { margin: 0; color: var(--color-text-primary); }
+.callout {
+  border: 0.5px solid var(--color-border-subtle);
+  background: var(--color-background-secondary);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 13px;
+  margin: 10px 0;
+}
+.callout i { color: var(--color-accent); margin-right: 4px; }
+.formula {
+  font-family: var(--font-mono);
+  background: var(--color-background-tertiary);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  margin: 8px 0;
+  border: 0.5px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
+}
+</style>
+
+<div class="temario-root">
+
+<div class="header">
+  <h1><i class="ti ti-fish" aria-hidden="true"></i> Temario de estudio. Clasificador de pescados con EfficientNetV2B0</h1>
+  <div class="subtitle">Guía completa para defender el trabajo terminal. Cada pestaña aborda un bloque del proyecto con código, decisiones de diseño y preguntas de comprensión.</div>
+</div>
+
+<nav class="tabs-nav" id="tabsNav">
+  <button class="tab-btn active" data-tab="t1"><i class="ti ti-download" aria-hidden="true"></i> Recolección</button>
+  <button class="tab-btn" data-tab="t2"><i class="ti ti-photo-edit" aria-hidden="true"></i> Preprocesamiento</button>
+  <button class="tab-btn" data-tab="t3"><i class="ti ti-stack-2" aria-hidden="true"></i> Arquitectura</button>
+  <button class="tab-btn" data-tab="t4"><i class="ti ti-transfer" aria-hidden="true"></i> Transfer learning</button>
+  <button class="tab-btn" data-tab="t5"><i class="ti ti-chart-line" aria-hidden="true"></i> Entrenamiento</button>
+  <button class="tab-btn" data-tab="t6"><i class="ti ti-target" aria-hidden="true"></i> Evaluación</button>
+  <button class="tab-btn" data-tab="t7"><i class="ti ti-device-mobile" aria-hidden="true"></i> TFLite</button>
+  <button class="tab-btn" data-tab="t8"><i class="ti ti-brain" aria-hidden="true"></i> Conceptos IA</button>
+</nav>
+
+<!-- =================================================================
+     TAB 1: RECOLECCIÓN DE IMÁGENES
+     ================================================================= -->
+<section class="tab-panel active" id="t1">
+  <h2>Descarga y recolección de imágenes desde iNaturalist</h2>
+  <p class="panel-intro">Antes de entrenar un modelo se necesita un dataset. El proyecto descarga imágenes de cinco taxones (Huachinango, Robalo, Sierra, Tilapia y una clase "Otras" formada por salmón y atún) usando la API pública de iNaturalist. Los scripts son resilientes a fallos, evitan duplicados y aplican una cascada de estrategias para garantizar al menos 2300 imágenes por especie.</p>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-api" aria-hidden="true"></i>
+      <h3>El endpoint y los parámetros base</h3>
+      <span class="badge badge-basic">Básico</span>
+    </div>
+    <p class="explain">Todos los scripts (<code>robalo.py</code>, <code>sierra.py</code>, <code>tilapia.py</code>, <code>huachinango.py</code>, <code>salmon.py</code>, <code>atun.py</code>) consultan el mismo endpoint y solo cambian el <code>TAXON_ID</code> y el nombre de la carpeta.</p>
+<pre class="code-block"><code>TAXON_ID = "49437"           # Centropomus undecimalis (Robalo blanco)
+OBJETIVO = 2300
+CARPETA = "dataset_robalo"
+PER_PAGE = 200
+MAX_PAGE = 50                # 50 * 200 = 10,000 limite paginacion convencional
+TAMANIO = "large"
+PAUSA_REQ = 1.0
+PAUSA_IMG = 0.15
+TIMEOUT = 15
+REINTENTOS = 3</code></pre>
+    <div class="explain">
+      <ul>
+        <li><code>TAXON_ID</code>: identificador interno de iNaturalist. Robalo=49437, Sierra=179471, Tilapia=90511, Huachinango=124316, Salmón=85295, Atún=69675. Cambiar este número es lo único que distingue un script de otro.</li>
+        <li><code>OBJETIVO = 2300</code>: tope mínimo solicitado en el proyecto. Cada script no para hasta llegar a esa cifra (o agotar todas las estrategias).</li>
+        <li><code>PER_PAGE = 200</code>: máximo permitido por iNaturalist por petición. Maximizarlo reduce el número de llamadas HTTP.</li>
+        <li><code>MAX_PAGE = 50</code>: la API limita la paginación clásica a 10 000 observaciones. Después de la página 50 se cambia a paginación por <code>id_below</code> (cursor sobre el último ID visto).</li>
+        <li><code>TAMANIO = "large"</code>: en la respuesta JSON las URLs traen sufijo <code>square</code> (75 px). Se reemplaza por <code>large</code> (~1024 px) para obtener imágenes utilizables.</li>
+        <li><code>PAUSA_REQ</code> / <code>PAUSA_IMG</code>: throttling cortés para no saturar el servidor público.</li>
+        <li><code>REINTENTOS = 3</code> y <code>TIMEOUT = 15</code>: tolerancia a fallos de red transitorios.</li>
+      </ul>
+    </div>
+    <div class="reason"><strong>Por qué así:</strong> iNaturalist no requiere autenticación para lecturas, pero exige un <code>User-Agent</code> identificable y respetar el rate limit (~60 req/min). Sin <code>PAUSA_REQ</code> el servidor empieza a devolver 429 (Too Many Requests) y la descarga se interrumpe.</div>
+    <div class="question">
+      <div class="question-prompt"><i class="ti ti-help" aria-hidden="true"></i> ¿Por qué se reemplaza <code>square</code> por <code>large</code> en la URL?</div>
+      <button class="question-toggle" data-toggle="q1-1">Mostrar respuesta</button>
+      <div class="question-answer" id="q1-1">iNaturalist sirve cada foto en cinco tamaños predefinidos (<code>square</code>, <code>small</code>, <code>medium</code>, <code>large</code>, <code>original</code>). El JSON regresa la URL del thumbnail de 75 px porque es la versión que indexa la app. Para entrenar un modelo en 320×320 se necesita mucha más resolución, y <code>large</code> (~1024 px) es el mejor compromiso entre calidad y peso de descarga.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-stack" aria-hidden="true"></i>
+      <h3>Estrategias en cascada</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+    <p class="explain">Cada especie define una lista <code>ESTRATEGIAS</code> que se aplica de la más estricta a la más laxa hasta alcanzar el objetivo.</p>
+<pre class="code-block"><code>ESTRATEGIAS = [
+    {"nombre": "Sierra fuera del agua (Dead) + Research Grade",
+     "params": {"term_id": 17, "term_value_id": 19, "quality_grade": "research"}},
+    {"nombre": "Sierra fuera del agua (Dead) - cualquier grado",
+     "params": {"term_id": 17, "term_value_id": 19}},
+    {"nombre": "Sierra Research Grade (todas las observaciones)",
+     "params": {"quality_grade": "research"}},
+    {"nombre": "Sierra - cualquier observacion con fotos",
+     "params": {"photos": "true"}},
+]</code></pre>
+    <div class="explain">
+      <ul>
+        <li><code>term_id=17, term_value_id=19</code>: anotación "Alive or Dead" = "Dead". Es el filtro que devuelve peces fuera del agua, requisito del proyecto.</li>
+        <li><code>quality_grade="research"</code>: solo observaciones validadas por la comunidad (mayor confianza taxonómica).</li>
+        <li>Si la estrategia 1 no llega a 2300, se relaja a "Dead" sin grado, luego solo "research" y finalmente "cualquier foto".</li>
+        <li>Como último recurso algunos scripts (<code>robalo.py</code>, <code>tilapia.py</code>, <code>huachinango.py</code>) incluyen un <code>taxon_override</code> al taxón padre (género o familia).</li>
+      </ul>
+    </div>
+    <div class="reason"><strong>Por qué así:</strong> el dataset ideal sería 2300 fotos research-grade de peces muertos, pero ese conjunto rara vez existe para especies poco fotografiadas. La cascada garantiza la cuota a costa de relajar progresivamente la calidad, lo cual se compensa después con limpieza manual (<code>malos.txt</code>) y la rama "Otras".</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-pagination" aria-hidden="true"></i>
+      <h3>Paginación robusta: <code>page</code> + <code>id_below</code></h3>
+      <span class="badge badge-advanced">Avanzado</span>
+    </div>
+<pre class="code-block"><code>while descargadas < OBJETIVO:
+    if page <= MAX_PAGE and last_id is None:
+        data = consultar_pagina(estrategia["params"], page=page, taxon=taxon)
+    else:
+        data = consultar_pagina(estrategia["params"], id_below=last_id, taxon=taxon)
+    ...
+    for obs in resultados:
+        last_id = obs.get("id", last_id)</code></pre>
+    <div class="explain">
+      <ul>
+        <li>En las primeras 50 páginas se usa paginación clásica (<code>page=N</code>). Es legible y ordenable por <code>order_by=id desc</code>.</li>
+        <li>A partir de la página 51 iNaturalist deja de servir resultados con <code>page</code>. Se cambia a paginación por cursor: <code>id_below=&lt;último_id_visto&gt;</code> pide observaciones con ID estrictamente menor.</li>
+        <li>El cursor se va actualizando en cada iteración (<code>last_id = obs.get("id", last_id)</code>).</li>
+      </ul>
+    </div>
+    <div class="reason"><strong>Por qué así:</strong> sin cursor el script quedaría limitado a 10 000 observaciones. Con cursor puede recorrer cientos de miles, lo cual es necesario para taxones populares como Tilapia.</div>
+    <div class="question">
+      <div class="question-prompt"><i class="ti ti-help" aria-hidden="true"></i> ¿Qué pasa si dos páginas devuelven la misma foto?</div>
+      <button class="question-toggle" data-toggle="q1-2">Mostrar respuesta</button>
+      <div class="question-answer" id="q1-2">El set <code>urls_descargadas</code> deduplica por URL antes de guardar. Esto es clave porque al cambiar de estrategia es probable que las primeras páginas ya hayan sido vistas por la estrategia anterior; sin el set se descargarían duplicados que sesgarían el entrenamiento.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-folder" aria-hidden="true"></i>
+      <h3>Organización en carpetas por especie</h3>
+      <span class="badge badge-basic">Básico</span>
+    </div>
+<pre class="code-block"><code>DATA_DIRS = {
+    "Huachinango": "dataset_huachinango",
+    "Otras":       "dataset_otras",   # clase rechazo
+    "Robalo":      "dataset_robalo",
+    "Sierra":      "dataset_sierra",
+    "Tilapia":     "dataset_tilapia",
+}
+CLASSES = sorted(DATA_DIRS.keys())</code></pre>
+    <div class="explain">El proyecto sigue la convención <code>ImageFolder</code>: una carpeta por clase, con todas las fotos dentro. El nombre del archivo lleva el patrón <code>especie_NNNNN.jpg</code>. La etiqueta de "comestibilidad" no se infiere por carpeta sino por archivo: si su nombre aparece en <code>malos.txt</code> es no comestible.</div>
+    <div class="reason"><strong>Por qué así:</strong> separar el estado (comestible) de la especie permite que una misma carpeta de Sierra contenga ejemplares en buen y mal estado. Esto habilita el aprendizaje multi-tarea (multi-task learning) sin duplicar imágenes.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      <h3>Validación de imágenes (decodificación y filtros)</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+<pre class="code-block"><code>SUPPORTED_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
+
+def decode_and_resize(path, sp, ed, sw):
+    raw   = tf.io.read_file(path)
+    image = tf.io.decode_image(raw, channels=3, expand_animations=False)
+    image = tf.image.resize(image, IMG_SIZE, method="bilinear", antialias=True)
+    image = tf.cast(image, tf.float32)
+    return image, sp, ed, sw</code></pre>
+    <div class="explain">La validación se hace en dos puntos: (1) al recolectar paths se filtra por extensión soportada, (2) en el pipeline <code>tf.data</code> <code>tf.io.decode_image</code> falla si el archivo está corrompido. El script <code>limpiar_dataset.py</code> (presente en la carpeta) elimina previamente archivos no decodificables.</div>
+    <div class="reason"><strong>Por qué <code>expand_animations=False</code>:</strong> si un GIF animado llega al pipeline, <code>decode_image</code> devolvería un tensor 4D (frames, H, W, C) que rompe el <code>resize</code>. Forzar <code>False</code> obliga a tratarlo como una sola imagen.</div>
+  </div>
+</section>
+
+<!-- =================================================================
+     TAB 2: PREPROCESAMIENTO Y DATA AUGMENTATION
+     ================================================================= -->
+<section class="tab-panel" id="t2">
+  <h2>Preprocesamiento y data augmentation</h2>
+  <p class="panel-intro">Para que un dataset de ~10 000 imágenes alimente una red de 7 millones de parámetros sin sobreajustar, se aplica aumentación. Hay dos pipelines: (1) <code>tf.data</code> con <code>tf.keras.layers</code> para aumentación on-the-fly conservadora, y (2) PIL con aumentación persistente fuerte sólo para la clase minoritaria "Otras".</p>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-resize" aria-hidden="true"></i>
+      <h3>Resolución de entrada: 320×320 vs 224×224</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+<pre class="code-block"><code>IMG_SIZE   = (320, 320)
+BATCH_SIZE = 24
+
+base = tf.keras.applications.EfficientNetV2B0(
+    include_top=False,
+    weights="imagenet",
+    input_shape=(*IMG_SIZE, 3),
+    include_preprocessing=True,
+)</code></pre>
+    <div class="explain">EfficientNetV2B0 fue entrenada originalmente a 224×224. Para indicarle a Keras que se usará 320×320 basta con pasar <code>input_shape=(320,320,3)</code>: las convoluciones son agnósticas al tamaño espacial (solo cambian las dimensiones del feature map). El pooling global al final devuelve un vector de 1280 sin importar el tamaño de entrada.</div>
+    <div class="reason"><strong>Por qué 320 y no 224:</strong> peces fotografiados de cuerpo entero ocupan poco porcentaje del frame en la foto original; al bajar a 224 las aletas y textura de escamas se pierden. 320 conserva detalle suficiente para distinguir patrones de Sierra vs Huachinango. El costo es un feature map intermedio de 10×10 (vs 7×7 en 224), o sea ~2× más operaciones por imagen pero los pesos no cambian.</div>
+    <table class="compare">
+      <tr><th>Aspecto</th><th>224×224</th><th>320×320</th></tr>
+      <tr><td>Parámetros</td><td>~7.2 M (idéntico)</td><td>~7.2 M (idéntico)</td></tr>
+      <tr><td>FLOPs por imagen</td><td>~0.7 GFLOPs</td><td>~1.4 GFLOPs</td></tr>
+      <tr><td>Memoria activación</td><td>baseline</td><td>~2× baseline</td></tr>
+      <tr><td>Detalle visible</td><td>limitado</td><td>aletas, escamas, ojos</td></tr>
+    </table>
+    <div class="question">
+      <div class="question-prompt"><i class="ti ti-help" aria-hidden="true"></i> ¿Por qué <code>include_preprocessing=True</code>?</div>
+      <button class="question-toggle" data-toggle="q2-1">Mostrar respuesta</button>
+      <div class="question-answer" id="q2-1">EfficientNetV2 espera entradas en un rango específico (0-255 con normalización interna). Activar <code>include_preprocessing=True</code> mete las capas <code>Rescaling</code> y <code>Normalization</code> dentro del modelo, de modo que el pipeline puede pasar imágenes en uint8 sin pre-procesar. Eso evita que en producción (TFLite/Android) el código Kotlin tenga que reproducir manualmente el preprocesamiento.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-wand" aria-hidden="true"></i>
+      <h3>Pipeline tf.data con augmentación on-the-fly</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+<pre class="code-block"><code>data_augmentation = tf.keras.Sequential([
+    tf.keras.layers.RandomFlip("horizontal"),
+    tf.keras.layers.RandomRotation(0.08),
+    tf.keras.layers.RandomZoom(height_factor=(-0.10, 0.10),
+                               width_factor=(-0.10, 0.10)),
+    tf.keras.layers.RandomBrightness(0.15),
+    tf.keras.layers.RandomContrast(0.15),
+    tf.keras.layers.RandomTranslation(0.08, 0.08),
+], name="augment_pipeline")
+
+def make_dataset(paths, species, edible, training=False, batch_size=BATCH_SIZE):
+    sw_array = np.array([SPECIES_WEIGHTS[s] for s in species], dtype=np.float32)
+    ds = tf.data.Dataset.from_tensor_slices((paths, species, edible, sw_array))
+    if training:
+        ds = ds.shuffle(SHUFFLE_BUF, seed=SEED, reshuffle_each_iteration=True)
+    ds = ds.map(decode_and_resize, num_parallel_calls=AUTOTUNE)
+    ds = ds.batch(batch_size)
+    if training:
+        ds = ds.map(lambda x, sp, ed, sw:
+            (data_augmentation(x, training=True), sp, ed, sw),
+            num_parallel_calls=AUTOTUNE)
+    ds = ds.map(_to_multi_output, num_parallel_calls=AUTOTUNE)
+    return ds.prefetch(AUTOTUNE)</code></pre>
+    <div class="explain">
+      <ul>
+        <li><code>RandomFlip("horizontal")</code>: voltea ~50% de las imágenes. No vertical, porque un pez patas arriba es físicamente posible pero raro y degradaría el aprendizaje semántico.</li>
+        <li><code>RandomRotation(0.08)</code>: rota ±8% × 360° ≈ ±29°. Mucho más conservador que ±90° porque la orientación del pez es informativa (cabeza-cola).</li>
+        <li><code>RandomZoom(-0.10, 0.10)</code>: zoom in/out ±10%. Simula distancia del fotógrafo.</li>
+        <li><code>RandomBrightness(0.15)</code> y <code>RandomContrast(0.15)</code>: ±15% para tolerar diferentes luces (cocina, mercado, exterior).</li>
+        <li><code>RandomTranslation(0.08, 0.08)</code>: desplaza el centro del pez hasta 8% del frame; obliga a que la red no dependa de "pez centrado".</li>
+        <li><code>training=True</code> en la capa garantiza que la augmentación solo se aplica durante el entrenamiento, no en validación/test.</li>
+        <li><code>num_parallel_calls=AUTOTUNE</code> y <code>prefetch(AUTOTUNE)</code> dejan que TF decida cuántos hilos paralelos usar y precarga el siguiente batch mientras la GPU procesa el actual.</li>
+      </ul>
+    </div>
+    <div class="reason"><strong>Por qué ±29° y no ±90°:</strong> rangos amplios producen imágenes que el modelo nunca vería en producción (el usuario fotografía el pez horizontal sobre la mesa). Entrenar con ±90° introduce ruido que retrasa la convergencia sin aportar generalización real.</div>
+    <div class="question">
+      <div class="question-prompt"><i class="ti ti-help" aria-hidden="true"></i> ¿Por qué la augmentación va dentro de <code>ds.map</code> después del <code>batch</code> y no antes?</div>
+      <button class="question-toggle" data-toggle="q2-2">Mostrar respuesta</button>
+      <div class="question-answer" id="q2-2">Las capas <code>RandomFlip</code>, <code>RandomRotation</code>, etc. operan sobre tensores 4D (batch, H, W, C). Aplicarlas después del <code>batch</code> permite vectorizar la operación en GPU (un solo kernel para todo el batch) en lugar de procesar imágenes una por una. Resultado: ~3-5× más rápido en RTX 4050.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-photo-plus" aria-hidden="true"></i>
+      <h3>Augmentación persistente con PIL para la clase "Otras"</h3>
+      <span class="badge badge-advanced">Avanzado</span>
+    </div>
+    <p class="explain">Si una clase tiene 200 imágenes y las otras 2000, la red se sesga: aprende a no predecir "Otras". El proyecto resuelve esto generando variantes en disco hasta llegar a <code>TARGET_OTRAS_COUNT = 1800</code>.</p>
+<pre class="code-block"><code>def _pil_random_augment(img, rng):
+    img = img.convert("RGB")
+    if rng.random() < 0.5: img = ImageOps.mirror(img)
+    if rng.random() < 0.2: img = ImageOps.flip(img)
+    angle = rng.uniform(-25, 25)
+    img = img.rotate(angle, resample=Image.BILINEAR, expand=False, fillcolor=(0,0,0))
+    if rng.random() < 0.7:
+        W, H = img.size
+        zoom = rng.uniform(0.75, 1.0)
+        cw, ch = int(W * zoom), int(H * zoom)
+        ...
+    img = ImageEnhance.Brightness(img).enhance(rng.uniform(0.65, 1.35))
+    img = ImageEnhance.Contrast(img).enhance(rng.uniform(0.65, 1.35))
+    img = ImageEnhance.Color(img).enhance(rng.uniform(0.55, 1.45))
+    if rng.random() < 0.40:
+        noise = np.random.normal(0, rng.uniform(5, 18), arr.shape)
+        ...
+    if rng.random() < 0.35:
+        # cutout / mascara rectangular
+        ...
+    return img</code></pre>
+    <div class="explain">
+      <ul>
+        <li><strong>Flip vertical permitido (20%)</strong>: a diferencia del pipeline principal, aquí sí se permite porque "Otras" es una clase semántica de rechazo (no importa la orientación del salmón o atún).</li>
+        <li><strong>Rotación ±25°, zoom 75-100%, brillo/contraste/color ±35-45%</strong>: rangos mucho más agresivos.</li>
+        <li><strong>Cutout</strong>: borra rectángulos aleatorios (1-3) para forzar al modelo a no depender de una región específica.</li>
+        <li><strong>Ruido gaussiano</strong>: σ ∈ [5,18] simula fotos de mala calidad.</li>
+        <li><strong>Persistencia</strong>: los archivos quedan en disco con prefijo <code>aug_</code>. <code>SKIP_AUG_IF_ENOUGH=True</code> evita regenerar si ya hay suficientes.</li>
+      </ul>
+    </div>
+    <div class="reason"><strong>Por qué persistir en disco en lugar de aumentar on-the-fly:</strong> con solo 200 originales, on-the-fly produciría siempre las mismas 200 semillas. Persistir 1800 variantes en disco asegura diversidad estable entre épocas y permite que el shuffle del <code>tf.data</code> mezcle bien.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-scale" aria-hidden="true"></i>
+      <h3>Balanceo de clases con <code>compute_class_weight</code></h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+<pre class="code-block"><code>cw_species = compute_class_weight(
+    class_weight="balanced",
+    classes=np.arange(NUM_CLASSES),
+    y=all_species,
+)
+SPECIES_WEIGHTS = {i: float(w) for i, w in enumerate(cw_species)}
+
+cw_edible = compute_class_weight("balanced", classes=np.arange(2), y=all_edible)
+EDIBLE_WEIGHTS = {i: float(w) for i, w in enumerate(cw_edible)}</code></pre>
+    <div class="explain">scikit-learn calcula <code>w_c = n_total / (n_clases × n_c)</code>. Si una clase es minoritaria recibe peso mayor que 1, mayoritaria menor que 1. Los pesos se aplican como <code>sample_weight</code> durante el entrenamiento, multiplicando la contribución a la pérdida de cada muestra.</div>
+    <div class="reason"><strong>Por qué dos sets de pesos:</strong> el problema es multi-tarea. Sierra puede ser minoritaria en especie pero mayoritaria en "no comestible". Cada cabeza necesita su propio balance.</div>
+  </div>
+</section>
+
+<!-- =================================================================
+     TAB 3: ARQUITECTURA DEL MODELO
+     ================================================================= -->
+<section class="tab-panel" id="t3">
+  <h2>Arquitectura del modelo multi-salida</h2>
+  <p class="panel-intro">El modelo es un EfficientNetV2B0 preentrenado con dos cabezas independientes que comparten un cuello de botella de 256 dimensiones. Una cabeza predice la especie (5 clases, softmax) y la otra la comestibilidad (2 clases, softmax).</p>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-building" aria-hidden="true"></i>
+      <h3>Construcción línea por línea</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+<pre class="code-block"><code>def build_model():
+    base = tf.keras.applications.EfficientNetV2B0(
+        include_top=False,
+        weights="imagenet",
+        input_shape=(*IMG_SIZE, 3),
+        include_preprocessing=True,
+    )
+    base.trainable = False
+
+    inputs   = tf.keras.Input(shape=(*IMG_SIZE, 3), name="input_image")
+    x        = base(inputs, training=False)
+    x        = tf.keras.layers.GlobalAveragePooling2D(name="gap")(x)
+    x        = tf.keras.layers.Dropout(0.30, name="dropout_backbone")(x)
+    features = tf.keras.layers.Dense(256, activation="relu",
+                                     name="feature_vector",
+                                     dtype="float32")(x)
+
+    # ---- Cabeza 1: ESPECIE ----
+    sp          = tf.keras.layers.Dropout(0.25, name="dropout_species")(features)
+    species_out = tf.keras.layers.Dense(NUM_CLASSES, activation="softmax",
+                                        name="species", dtype="float32")(sp)
+
+    # ---- Cabeza 2: COMESTIBLE ----
+    ed          = tf.keras.layers.Dropout(0.25, name="dropout_edible")(features)
+    ed          = tf.keras.layers.Dense(64, activation="relu",
+                                        name="edible_dense", dtype="float32")(ed)
+    edible_out  = tf.keras.layers.Dense(NUM_EDIBLE, activation="softmax",
+                                        name="edible", dtype="float32")(ed)
+
+    return tf.keras.Model(inputs, [species_out, edible_out],
+                          name="fish_classifier_v3"), base</code></pre>
+    <div class="explain">
+      <ul>
+        <li><code>include_top=False</code>: elimina la capa final de 1000 clases de ImageNet. Solo se queda el "cuerpo" convolucional (backbone).</li>
+        <li><code>weights="imagenet"</code>: carga los pesos preentrenados en ImageNet-1k (~1.28 M imágenes, 1000 clases).</li>
+        <li><code>base.trainable = False</code>: marca todo el backbone como no entrenable. Solo las capas nuevas se actualizarán al inicio.</li>
+        <li><code>base(inputs, training=False)</code>: el <code>training=False</code> forzado mantiene BatchNorm en modo inferencia (medias/varianzas fijas) durante la fase 1.</li>
+        <li><code>GlobalAveragePooling2D</code>: convierte el feature map (10, 10, 1280) en un vector (1280,) promediando cada canal. Reemplaza al clásico <code>Flatten</code> y reduce parámetros en órdenes de magnitud.</li>
+        <li><code>Dropout(0.30)</code>: apaga 30% de las activaciones en entrenamiento, previniendo coadaptación.</li>
+        <li><code>Dense(256, relu, name="feature_vector")</code>: el cuello de botella compartido. Es el embedding final que ambas tareas usan.</li>
+        <li><code>dtype="float32"</code> en las capas finales: con mixed precision FP16 activado, las últimas capas se mantienen en FP32 para preservar precisión en el softmax (sino se saturan).</li>
+        <li>Dos ramas <code>Dropout → Dense softmax</code>; la cabeza de comestibilidad incluye una capa <code>Dense(64, relu)</code> extra para no compartir todo el feature vector con especie.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-circle-dot" aria-hidden="true"></i>
+      <h3>Por qué <code>GlobalAveragePooling2D</code> y no <code>Flatten</code></h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+    <table class="compare">
+      <tr><th></th><th>Flatten + Dense</th><th>GlobalAveragePooling + Dense</th></tr>
+      <tr><td>Salida del backbone</td><td>10×10×1280 = 128 000</td><td>10×10×1280 → 1280</td></tr>
+      <tr><td>Parámetros del Dense</td><td>128 000 × 256 = 32.8 M</td><td>1280 × 256 = 328 K</td></tr>
+      <tr><td>Robustez a translación</td><td>baja (cada posición es un peso)</td><td>alta (promedia todo el mapa)</td></tr>
+      <tr><td>Riesgo de overfitting</td><td>alto</td><td>bajo</td></tr>
+    </table>
+    <div class="reason"><strong>Por qué así:</strong> GAP es prácticamente regularización gratis. Reduce 100× los parámetros de la cabeza, hace al modelo invariante a la posición del pez en el frame, y se inventó precisamente en redes convolucionales modernas (NIN, ResNet, EfficientNet) por estas razones.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-git-branch" aria-hidden="true"></i>
+      <h3>Dos cabezas, dos pérdidas</h3>
+      <span class="badge badge-advanced">Avanzado</span>
+    </div>
+<pre class="code-block"><code>model.compile(
+    optimizer=tf.keras.optimizers.Adam(LR_HEAD),
+    loss={
+        "species": "sparse_categorical_crossentropy",
+        "edible":  "sparse_categorical_crossentropy",
+    },
+    loss_weights={"species": 1.0, "edible": 0.4},
+    metrics={
+        "species": "accuracy",
+        "edible":  "accuracy",
+    },
+    weighted_metrics=[],
+)</code></pre>
+    <div class="explain">
+      <ul>
+        <li>Las salidas se identifican por el <code>name=</code> de la capa final ("species" y "edible"). Keras enruta la pérdida correcta a cada salida.</li>
+        <li>Ambas cabezas usan <code>sparse_categorical_crossentropy</code> porque las etiquetas son enteros (no one-hot). La cabeza "edible" tiene solo dos clases, así que podría usarse <code>binary_crossentropy</code> con sigmoid; el proyecto elige softmax-2 + sparse_CCE para tener la misma estructura en ambas y unificar el postprocesado.</li>
+        <li><code>loss_weights={"species": 1.0, "edible": 0.4}</code>: la pérdida total es <code>L = L_species + 0.4 · L_edible</code>. La especie pesa más porque es la tarea principal (5 clases, más difícil).</li>
+      </ul>
+    </div>
+    <div class="reason"><strong>Por qué 0.4 y no 0.5 ni 1.0:</strong> con 1.0 la cabeza de comestibilidad domina el gradiente porque su pérdida es más fácil de reducir (2 clases vs 5). Con 0.4 se logra que ambas converjan a la par sin que ninguna canibalice al feature vector compartido.</div>
+    <div class="question">
+      <div class="question-prompt"><i class="ti ti-help" aria-hidden="true"></i> ¿Qué ventaja da entrenar las dos tareas juntas en lugar de dos modelos separados?</div>
+      <button class="question-toggle" data-toggle="q3-1">Mostrar respuesta</button>
+      <div class="question-answer" id="q3-1">El feature vector de 256 D se vuelve un representante más rico: aprende rasgos útiles para ambas tareas (color, textura, forma del cuerpo). Esto es regularización implícita y produce embeddings más generalizables, además de reducir a la mitad la memoria y el tiempo de inferencia en el celular.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-versions" aria-hidden="true"></i>
+      <h3>EfficientNetV2B0 vs B7 vs MobileNetV2</h3>
+      <span class="badge badge-advanced">Avanzado</span>
+    </div>
+    <table class="compare">
+      <tr><th></th><th>EfficientNetV2B0</th><th>EfficientNetV2B7</th><th>MobileNetV2</th></tr>
+      <tr><td>Parámetros</td><td>~7.2 M</td><td>~120 M</td><td>~3.5 M</td></tr>
+      <tr><td>Resolución típica</td><td>224-384</td><td>600</td><td>224</td></tr>
+      <tr><td>Top-1 ImageNet</td><td>~78.7%</td><td>~85.0%</td><td>~72.0%</td></tr>
+      <tr><td>FLOPs</td><td>~0.7 G</td><td>~37 G</td><td>~0.3 G</td></tr>
+      <tr><td>Bloque base</td><td>Fused-MBConv + MBConv</td><td>Fused-MBConv + MBConv</td><td>Depthwise separable</td></tr>
+      <tr><td>Caso de uso</td><td>móvil con buen tradeoff</td><td>servidor / máxima precisión</td><td>móvil ultraligero</td></tr>
+    </table>
+    <div class="explain">
+      <ul>
+        <li><strong>EfficientNet aplica <em>compound scaling</em></strong>: en lugar de escalar solo profundidad o solo ancho, escala profundidad (más capas), ancho (más canales) y resolución (más píxeles) con una sola constante φ. B0 es la base, B7 es φ=2.0.</li>
+        <li><strong>EfficientNetV2 introduce Fused-MBConv</strong> en las primeras etapas: fusiona la convolución 1×1 y la 3×3 depthwise en una sola 3×3 estándar, lo cual es más rápido en GPU (mejor uso de tensor cores) aunque tenga más parámetros.</li>
+        <li><strong>MobileNetV2</strong> apuesta todo a depthwise separable: cada canal se convoluciona por separado y luego se mezclan con 1×1. Genera modelos minúsculos pero pierde precisión.</li>
+        <li>Para este TT, B0 es el sweet spot: 28 MB en disco (FP32), 12 MB en FP16, corre en ~50 ms en un Snapdragon de gama media y alcanza >90% en validación.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     TAB 4: TRANSFER LEARNING Y FINE-TUNING
+     ================================================================= -->
+<section class="tab-panel" id="t4">
+  <h2>Transfer learning y fine-tuning</h2>
+  <p class="panel-intro">Entrenar 7 millones de parámetros desde cero con 10 000 imágenes produciría un modelo malísimo. La estrategia es aprovechar los pesos que el equipo de Google entrenó con 1.28 millones de imágenes de ImageNet y adaptar solo las capas superiores a peces.</p>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-snowflake" aria-hidden="true"></i>
+      <h3>Congelar capas: qué significa y por qué</h3>
+      <span class="badge badge-basic">Básico</span>
+    </div>
+<pre class="code-block"><code>base = tf.keras.applications.EfficientNetV2B0(
+    include_top=False, weights="imagenet", ...
+)
+base.trainable = False</code></pre>
+    <div class="explain">
+      <ul>
+        <li><code>base.trainable = False</code> marca recursivamente todas las capas internas con <code>layer.trainable = False</code>.</li>
+        <li>En la fase forward los pesos se siguen usando para producir activaciones.</li>
+        <li>En la fase backward los gradientes se calculan pero <code>optimizer.apply_gradients</code> los ignora para esas capas (no aparecen en <code>model.trainable_weights</code>).</li>
+        <li>BatchNorm cambia comportamiento: con <code>training=False</code> usa media/varianza guardadas (no de batch). Esto es crucial: si BN se entrena con batch tiny el modelo colapsa.</li>
+      </ul>
+    </div>
+    <div class="reason"><strong>Por qué entrenar primero solo la cabeza:</strong> al inicio los pesos del Dense(256) son aleatorios. Si se permitiera que el gradiente fluya hasta el backbone preentrenado, esos gradientes enormes destruirían en pocas iteraciones los filtros bien aprendidos de ImageNet. La fase head deja que la cabeza se "alinee" primero, luego ya se puede descongelar con seguridad.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-lock-open" aria-hidden="true"></i>
+      <h3>Fine-tuning: descongelar las últimas N capas</h3>
+      <span class="badge badge-advanced">Avanzado</span>
+    </div>
+<pre class="code-block"><code>FINE_TUNE_LAYERS = 60
+
+# FASE 2: fine-tune
+base.trainable = True
+cutoff = len(base.layers) - FINE_TUNE_LAYERS
+for i, layer in enumerate(base.layers):
+    layer.trainable = (i >= cutoff)
+print(f"[FT] Desbloqueadas {FINE_TUNE_LAYERS} de {len(base.layers)} capas.")</code></pre>
+    <div class="explain">
+      <ul>
+        <li>EfficientNetV2B0 tiene ~270 capas internas (cada bloque MBConv expone varias capas Keras).</li>
+        <li>Con <code>FINE_TUNE_LAYERS=60</code> se descongelan las últimas ~60 capas, lo que corresponde a los bloques más profundos (etapas 5-6-7).</li>
+        <li>El cutoff se calcula como <code>len(base.layers) - 60</code>, así no importa si se cambia el backbone.</li>
+        <li>Después se vuelve a llamar <code>model.compile</code> con un learning rate mucho más bajo (<code>LR_FINE = 1e-5</code>, 100× menos que <code>LR_HEAD</code>).</li>
+      </ul>
+    </div>
+    <div class="reason"><strong>Por qué solo las últimas 60:</strong> las primeras capas convolucionales aprenden bordes, gradientes, texturas básicas. Esos rasgos son universales (sirven igual para ImageNet o peces). Las capas profundas codifican conceptos abstractos ("cabeza de perro", "rueda de coche") que sí necesitan reaprenderse para "branquia de huachinango" o "vientre de tilapia".</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-database" aria-hidden="true"></i>
+      <h3>Qué es ImageNet y por qué sirve para peces</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+    <div class="explain">
+      <ul>
+        <li><strong>ImageNet-1k</strong>: 1.28 millones de imágenes etiquetadas en 1000 categorías de objetos cotidianos (animales, vehículos, herramientas). Es el benchmark estándar de clasificación visual desde 2012.</li>
+        <li>Aunque "Huachinango" no aparece en ImageNet, sí hay categorías como <em>tench</em>, <em>goldfish</em>, <em>great white shark</em>, <em>barracuda</em>. La red ya conoce qué es un pez genérico.</li>
+        <li>Aún más importante: las primeras capas aprenden representaciones de bajo nivel (bordes, manchas, texturas) que son agnósticas a la clase final. Esa parte se reusa intacta.</li>
+      </ul>
+    </div>
+    <div class="callout"><i class="ti ti-bulb"></i> <strong>Jerarquía aproximada de lo que aprende cada sección:</strong> capas 1-50: bordes y colores. Capas 50-150: texturas y patrones repetitivos (escamas, manchas). Capas 150-220: partes anatómicas (ojo, aleta, branquia). Capas 220-270: conceptos completos (especie). Por eso solo las últimas 60 se fine-tunean.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-chart-bar" aria-hidden="true"></i>
+      <h3>Cómo se ve el fine-tuning en las curvas</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+    <p class="explain">El callback <code>LivePlotCallback</code> dibuja una franja naranja a partir de la época 11 (cuando empieza el fine-tuning). Lo que se observa típicamente es:</p>
+    <ul class="explain">
+      <li>Una <strong>caída notable de val_loss</strong> en la época 11-12 porque ahora el backbone puede ajustarse.</li>
+      <li>Un <strong>salto en val_species_accuracy</strong> de ~85% a ~92% en las primeras 3-5 épocas del fine-tuning.</li>
+      <li>Después <strong>aplanamiento</strong> y, si no hay early stopping, comienzo de overfitting (train_acc sube, val_acc se estanca o baja).</li>
+      <li>El <code>LiveWeightsCallback</code> muestra en el heatmap de drift que las filas del backbone, antes negras, ahora se "encienden" desde la época 11.</li>
+    </ul>
+    <div class="question">
+      <div class="question-prompt"><i class="ti ti-help" aria-hidden="true"></i> ¿Por qué bajar el LR a 1e-5 al iniciar el fine-tuning?</div>
+      <button class="question-toggle" data-toggle="q4-1">Mostrar respuesta</button>
+      <div class="question-answer" id="q4-1">El backbone llega con pesos ya cercanos al óptimo (de ImageNet). Un LR alto haría pasos enormes que los desplazarían fuera de esa zona buena, perdiendo todo el beneficio del preentrenamiento. 1e-5 mueve los pesos lo suficiente para adaptarse al dominio nuevo sin destruir lo aprendido.</div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     TAB 5: ENTRENAMIENTO Y VALIDACIÓN CRUZADA
+     ================================================================= -->
+<section class="tab-panel" id="t5">
+  <h2>Entrenamiento y validación cruzada</h2>
+  <p class="panel-intro">El entrenamiento se hace en dos fases (head + fine-tune) con callbacks que monitorean métricas, ajustan el learning rate y guardan el mejor modelo. El proyecto está preparado para K-Fold (<code>USE_KFOLD</code>) aunque por costo en GPU se usa un solo split estratificado.</p>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-divide" aria-hidden="true"></i>
+      <h3>Split estratificado vs K-Fold</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+<pre class="code-block"><code>VAL_SPLIT  = 0.10
+TEST_SPLIT = 0.10
+USE_KFOLD  = False
+N_FOLDS    = 5
+
+X_tv, X_test, y_sp_tv, y_sp_test, y_ed_tv, y_ed_test = train_test_split(
+    all_paths, all_species, all_edible,
+    test_size=TEST_SPLIT, random_state=SEED, stratify=all_species,
+)
+val_rel = VAL_SPLIT / (1 - TEST_SPLIT)
+X_train, X_val, ... = train_test_split(
+    X_tv, y_sp_tv, y_ed_tv,
+    test_size=val_rel, random_state=SEED, stratify=y_sp_tv,
+)</code></pre>
+    <div class="explain">
+      <ul>
+        <li>Primero se separa 10% test, luego del 90% restante se separa 11.1% para validación, terminando en 80/10/10.</li>
+        <li><code>stratify=all_species</code> asegura que cada split tenga la misma proporción de cada especie. Sin estratificación una clase rara podría quedar fuera del test.</li>
+        <li><code>random_state=SEED</code> hace los splits reproducibles entre corridas.</li>
+      </ul>
+    </div>
+    <div class="reason"><strong>Por qué K-Fold es más confiable pero no se usa en producción aquí:</strong> con K=5 entrenarías 5 modelos completos (~10 h cada uno en RTX 4050 = 50 h totales). El K-Fold da una estimación robusta del rendimiento real (menos varianza por suerte del split) y sirve para reportar en el TT. Como en este proyecto las métricas finales ya son altas y estables, se mantiene un solo split bien estratificado.</div>
+    <div class="question">
+      <div class="question-prompt"><i class="ti ti-help" aria-hidden="true"></i> ¿Cuándo es indispensable usar K-Fold?</div>
+      <button class="question-toggle" data-toggle="q5-1">Mostrar respuesta</button>
+      <div class="question-answer" id="q5-1">Cuando el dataset es chico (&lt;1000 imágenes/clase), o cuando las métricas varían mucho entre corridas con diferente semilla (>±2%), o cuando es necesario reportar con intervalo de confianza. En este TT con ~2300 imágenes/clase y ~93% de accuracy estable, el K-Fold sería opcional para reforzar el reporte.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-arrows-double-ne-sw" aria-hidden="true"></i>
+      <h3>Callbacks: vigilantes del entrenamiento</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+<pre class="code-block"><code>cbs = [
+    tf.keras.callbacks.ModelCheckpoint(
+        filepath=str(model_path), save_best_only=True,
+        monitor="val_species_accuracy", verbose=1),
+    tf.keras.callbacks.EarlyStopping(
+        monitor="val_species_accuracy",
+        patience=8, restore_best_weights=True, verbose=1),
+    tf.keras.callbacks.ReduceLROnPlateau(
+        monitor="val_loss",
+        factor=0.5, patience=3, min_lr=1e-7, verbose=1),
+    tf.keras.callbacks.TensorBoard(log_dir=log_dir, histogram_freq=1),
+    live_cb,
+]</code></pre>
+    <div class="explain">
+      <ul>
+        <li><code>ModelCheckpoint(save_best_only=True)</code>: guarda <code>best_model.keras</code> sólo cuando <code>val_species_accuracy</code> mejora. Al final tienes el mejor estado visto en validación, no el último.</li>
+        <li><code>EarlyStopping(patience=8)</code>: si la métrica no mejora durante 8 épocas, detiene y restaura los pesos del mejor punto. Evita gastar épocas sobreajustando.</li>
+        <li><code>ReduceLROnPlateau(factor=0.5, patience=3)</code>: si <code>val_loss</code> no baja en 3 épocas, multiplica el LR por 0.5. Es el modo automático de "afinar con paso más pequeño cuando ya casi llegamos".</li>
+        <li><code>TensorBoard(histogram_freq=1)</code>: registra histogramas de pesos por época en <code>logs/</code>. Útil para análisis posterior.</li>
+        <li>Callbacks personalizados <code>LivePlotCallback</code> y <code>LiveWeightsCallback</code>: dibujan curvas y drift en ventanas matplotlib en vivo (para grabar video de defensa).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-math-function" aria-hidden="true"></i>
+      <h3>Función de pérdida multi-salida ponderada</h3>
+      <span class="badge badge-advanced">Avanzado</span>
+    </div>
+    <div class="formula">L_total = 1.0 · L_species + 0.4 · L_edible</div>
+    <div class="formula">L_species = − Σ sw_species · log p(y_sp | x)</div>
+    <div class="formula">L_edible  = − Σ sw_edible  · log p(y_ed | x)</div>
+    <div class="explain">
+      <ul>
+        <li>Cada pérdida individual es cross-entropy con pesos por muestra (los <code>sample_weights</code> derivados de <code>compute_class_weight</code>).</li>
+        <li>El optimizador minimiza la suma ponderada. Como las dos salidas comparten el feature vector, el gradiente que llega a la capa <code>feature_vector</code> es la suma de los gradientes de ambas cabezas.</li>
+        <li>Con <code>loss_weights={"species":1.0, "edible":0.4}</code> el gradiente de la cabeza de comestibilidad llega "diluido" 0.4×, así no domina al de especie.</li>
+      </ul>
+    </div>
+    <div class="callout"><i class="ti ti-bulb"></i> <strong>Truco práctico:</strong> el código pasa <code>weighted_metrics=[]</code> en <code>compile</code>. Eso silencia un warning de Keras y asegura que la accuracy reportada es la pura (no la ponderada), que es lo que reportarás en el TT.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-settings" aria-hidden="true"></i>
+      <h3>Hiperparámetros y sus razones</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+    <dl class="kv-grid">
+      <dt>SEED = 42</dt><dd>Semilla compartida en <code>random</code>, <code>numpy</code> y <code>tf.random</code>. Reproducibilidad.</dd>
+      <dt>BATCH_SIZE = 24</dt><dd>Compromiso entre VRAM (6 GB RTX 4050) y estabilidad de BatchNorm. Bajar a 16 si hay OOM.</dd>
+      <dt>EPOCHS_HEAD = 10</dt><dd>Suficientes para que la cabeza se "asiente". Más épocas con base congelada no aportan más.</dd>
+      <dt>EPOCHS_FINE = 30</dt><dd>Margen amplio; el EarlyStopping suele cortar antes (épocas 22-28).</dd>
+      <dt>LR_HEAD = 1e-3</dt><dd>Adam estándar para entrenar capas nuevas desde cero.</dd>
+      <dt>LR_FINE = 1e-5</dt><dd>100× menor para no destruir los pesos de ImageNet durante el fine-tuning.</dd>
+      <dt>FINE_TUNE_LAYERS = 60</dt><dd>Últimas ~22% de capas. Tradeoff entre adaptabilidad y olvido catastrófico.</dd>
+      <dt>loss_weights: 1.0 / 0.4</dt><dd>Prioriza especie sobre comestibilidad (tarea principal).</dd>
+      <dt>VAL_SPLIT = TEST_SPLIT = 0.10</dt><dd>80/10/10. Estándar para datasets de pocas miles de imágenes.</dd>
+      <dt>USE_MIXED_PRECISION = True</dt><dd>FP16 forward/backward, FP32 pesos. ~2× velocidad con tensor cores.</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-clock" aria-hidden="true"></i>
+      <h3>Por qué 40 épocas tardan ~2 horas en RTX 4050</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+    <div class="explain">
+      <ul>
+        <li>~8 000 imágenes de train ÷ batch 24 ≈ 333 steps por época.</li>
+        <li>En 320×320 con EfficientNetV2B0 y FP16, cada step ~0.5-0.6 s en RTX 4050.</li>
+        <li>333 × 0.55 s ≈ 3 min por época × 40 épocas ≈ 2 horas (más overhead de validación, callbacks, snapshot de pesos).</li>
+        <li>Activar XLA podría bajarlo a ~1.5 h, pero el script lo deja desactivado por incompatibilidad con cudatoolkit de conda-forge (falta <code>libdevice</code>).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     TAB 6: EVALUACIÓN Y MÉTRICAS
+     ================================================================= -->
+<section class="tab-panel" id="t6">
+  <h2>Evaluación y métricas</h2>
+  <p class="panel-intro">Después del entrenamiento se evalúa el mejor checkpoint sobre el test set (10% nunca visto). Se generan matrices de confusión y reportes de classification con precision, recall y F1 por clase.</p>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-ruler" aria-hidden="true"></i>
+      <h3>Las cuatro métricas básicas</h3>
+      <span class="badge badge-basic">Básico</span>
+    </div>
+    <div class="formula">precision = TP / (TP + FP)</div>
+    <div class="formula">recall    = TP / (TP + FN)</div>
+    <div class="formula">F1        = 2 · precision · recall / (precision + recall)</div>
+    <div class="formula">accuracy  = (TP + TN) / total</div>
+    <div class="explain">
+      <ul>
+        <li><strong>Precision</strong>: de todo lo que predije X, ¿cuánto era realmente X? Penaliza falsos positivos.</li>
+        <li><strong>Recall</strong>: de todo lo que era X, ¿cuánto logré identificar? Penaliza falsos negativos.</li>
+        <li><strong>F1</strong>: media armónica de las dos. Útil cuando hay desbalance de clases.</li>
+        <li><strong>Accuracy</strong>: porcentaje global de aciertos. Engañosa con clases desbalanceadas (si 95% es "comestible", predecir siempre comestible ya da 95%).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+      <h3>Por qué el recall de "No comestible" es la métrica ética</h3>
+      <span class="badge badge-advanced">Avanzado</span>
+    </div>
+    <div class="explain">
+      <ul>
+        <li>Un falso positivo de "comestible" (predecir "comestible" cuando en realidad NO lo es) puede causar intoxicación al usuario que confía en la app.</li>
+        <li>Un falso negativo de "comestible" (rechazar un pez que sí era comestible) solo causa molestia, no daño.</li>
+        <li>Por tanto la métrica clave es <strong>recall de la clase "NoComestible"</strong>: de todos los peces realmente no comestibles, ¿cuántos detectó el modelo? Idealmente ≥99%.</li>
+        <li>En el reporte del TT debes argumentar que el umbral de confianza (<code>UMBRAL_DEFAULT = 0.70</code> en <code>prueba_modelo.py</code>) está calibrado para minimizar este riesgo: si la confianza es baja, mejor rechazar.</li>
+      </ul>
+    </div>
+    <div class="reason"><strong>Por qué así:</strong> en aplicaciones médicas o de seguridad alimentaria se minimiza siempre el "tipo II error" sobre la clase peligrosa. Es preferible un modelo conservador que de vez en cuando rechace pescado bueno, antes que uno que se equivoque y apruebe pescado malo.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-grid-dots" aria-hidden="true"></i>
+      <h3>Cómo leer la matriz de confusión</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+<pre class="code-block"><code>cm = confusion_matrix(y_sp_test, y_sp_pred)
+cm_norm = cm.astype(float) / np.clip(cm.sum(axis=1, keepdims=True), 1, None)
+sns.heatmap(cm,      fmt="d",   ax=ax1, ...)
+sns.heatmap(cm_norm, fmt=".2%", ax=ax2, ...)</code></pre>
+    <div class="explain">
+      <ul>
+        <li>Filas = clase real. Columnas = clase predicha. La diagonal son aciertos.</li>
+        <li>Versión "Conteos" muestra números absolutos; "Normalizada" divide cada fila por su total, dando la distribución condicional <code>p(pred | real)</code>.</li>
+        <li>Una celda alta fuera de la diagonal indica confusión sistemática. Por ejemplo: si la celda (Sierra, Huachinango) tiene 12%, significa que el modelo confunde Sierras con Huachinangos el 12% de las veces.</li>
+      </ul>
+    </div>
+    <div class="callout"><i class="ti ti-bulb"></i> Sierra y Huachinango son ambos peces alargados con cuerpo plateado/rojizo. Comparten silueta y a veces se confunden si la foto no muestra claramente las espinas dorsales (Sierra) o el color rojo intenso (Huachinango). Esta confusión es la más común y se debe reportar.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-trending-up" aria-hidden="true"></i>
+      <h3>Curvas de entrenamiento y overfitting</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+    <div class="explain">
+      <ul>
+        <li>Las curvas <code>training_curves.png</code> dibujan accuracy y loss por época, en train (azul) y val (rojo).</li>
+        <li><strong>Saludable</strong>: ambas curvas suben juntas, el gap es pequeño (~2-5%).</li>
+        <li><strong>Overfitting</strong>: train sigue subiendo pero val se estanca o baja. El gap se ensancha.</li>
+        <li><strong>Underfitting</strong>: ambas curvas se quedan bajas. Falta capacidad o épocas.</li>
+        <li>El proyecto usa <code>ReduceLROnPlateau</code> y <code>EarlyStopping</code> para frenar el overfitting automáticamente.</li>
+      </ul>
+    </div>
+    <div class="question">
+      <div class="question-prompt"><i class="ti ti-help" aria-hidden="true"></i> Si train_acc = 99% y val_acc = 78%, ¿qué pasa y cómo se arregla?</div>
+      <button class="question-toggle" data-toggle="q6-1">Mostrar respuesta</button>
+      <div class="question-answer" id="q6-1">Overfitting severo. El modelo memorizó el train set en lugar de aprender. Soluciones: (1) subir el dropout (de 0.30 a 0.40-0.50), (2) aumentar la augmentación, (3) recolectar más datos, (4) reducir <code>EPOCHS_FINE</code> o bajar <code>patience</code> del EarlyStopping, (5) descongelar menos capas en el fine-tuning, (6) añadir L2 regularization en las capas Dense.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-test-pipe" aria-hidden="true"></i>
+      <h3>El test de los 3 casos en <code>prueba_modelo.py</code></h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+<pre class="code-block"><code>CASOS_INFO = [
+    {"key": "entrenamiento", "esperado": "Acierto con confianza alta"},
+    {"key": "contexto",      "esperado": "Acierto, posible confianza menor"},
+    {"key": "fuera_contexto","esperado": "Idealmente: 'Otras' o baja confianza"},
+]</code></pre>
+    <div class="explain">El script comparativo prueba 3 condiciones que ilustran el comportamiento del modelo: (1) una imagen que el modelo ya vio en training (debería acertar con >95%), (2) una imagen del dominio pero nunca vista (acierto con confianza moderada), (3) una imagen totalmente fuera del dominio, como una persona o un paisaje (debería predecir "Otras" o ser rechazada por umbral de confianza). Es un mini-test de generalización y robustez al rechazo.</div>
+  </div>
+</section>
+
+<!-- =================================================================
+     TAB 7: CONVERSIÓN A TFLITE
+     ================================================================= -->
+<section class="tab-panel" id="t7">
+  <h2>Conversión a TFLite</h2>
+  <p class="panel-intro">El modelo Keras (~46 MB) se convierte a TensorFlow Lite para correr en Android. Se generan dos versiones: FP32 (precisión completa) y FP16 (mitad del tamaño, sin pérdida significativa). El segundo es el que se copia a la app Kotlin.</p>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-package" aria-hidden="true"></i>
+      <h3>Proceso de conversión paso a paso</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+<pre class="code-block"><code>def export_tflite(model):
+    tf.keras.mixed_precision.set_global_policy("float32")
+
+    fp32_model, _ = build_model()
+    fp32_model.set_weights(model.get_weights())
+
+    # FP32
+    conv = tf.lite.TFLiteConverter.from_keras_model(fp32_model)
+    conv.target_spec.supported_types = [tf.float32]
+    TFLITE_FP32.write_bytes(conv.convert())
+
+    # FP16
+    conv2 = tf.lite.TFLiteConverter.from_keras_model(fp32_model)
+    conv2.optimizations = [tf.lite.Optimize.DEFAULT]
+    conv2.target_spec.supported_types = [tf.float16]
+    TFLITE_FP16.write_bytes(conv2.convert())</code></pre>
+    <div class="explain">
+      <ul>
+        <li>Antes de convertir se restablece la política a FP32. Si se convirtiera el modelo con mixed precision activo, la conversión incluiría capas de cast innecesarias.</li>
+        <li>Se reconstruye <code>fp32_model</code> con <code>build_model()</code> y se copian los pesos del modelo entrenado. Esto garantiza un grafo limpio sin overhead de training.</li>
+        <li><code>TFLiteConverter.from_keras_model</code> convierte el grafo Keras al formato FlatBuffer de TFLite.</li>
+        <li><code>Optimize.DEFAULT</code> habilita cuantización de pesos.</li>
+        <li><code>supported_types=[tf.float16]</code> indica que los pesos pueden guardarse como FP16. El runtime los promueve a FP32 al ejecutar.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-arrows-shuffle" aria-hidden="true"></i>
+      <h3>Qué optimizaciones aplica TFLite</h3>
+      <span class="badge badge-advanced">Avanzado</span>
+    </div>
+    <table class="compare">
+      <tr><th>Optimización</th><th>Qué hace</th><th>Efecto</th></tr>
+      <tr><td>Operator fusion</td><td>Une conv + BN + ReLU en un solo kernel</td><td>~20-30% más velocidad de inferencia</td></tr>
+      <tr><td>Weight quantization FP16</td><td>Pesos pasan de 32 a 16 bits en disco</td><td>Modelo a la mitad del tamaño</td></tr>
+      <tr><td>Constant folding</td><td>Pre-calcula constantes en tiempo de conversión</td><td>Menos ops en runtime</td></tr>
+      <tr><td>Dead node elimination</td><td>Elimina capas no usadas en inferencia</td><td>Grafo más pequeño</td></tr>
+    </table>
+    <div class="explain">
+      <ul>
+        <li><strong>Cuantización dinámica</strong> (no usada aquí pero disponible con <code>Optimize.DEFAULT</code> sin <code>supported_types</code>): pesos a int8, activaciones a FP32. Modelo 4× más pequeño pero a veces pierde precisión.</li>
+        <li><strong>Cuantización completa int8</strong>: requiere un dataset representativo y rara vez es necesaria si FP16 ya cabe.</li>
+        <li><strong>Pruning</strong>: poner pesos pequeños a cero. No se aplica aquí porque requiere reentrenar con la API <code>tfmot</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-check" aria-hidden="true"></i>
+      <h3>Verificar que el TFLite produce las mismas predicciones</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+<pre class="code-block"><code>interp = tf.lite.Interpreter(model_path=str(TFLITE_FP16))
+interp.allocate_tensors()
+inps  = interp.get_input_details()
+outs  = interp.get_output_details()
+print(f"  Inputs:")
+for inp in inps:
+    print(f"    {inp['name']:&lt;30} shape={inp['shape']}  dtype={inp['dtype'].__name__}")
+print(f"  Outputs:")
+for out in outs:
+    print(f"    {out['name']:&lt;30} shape={out['shape']}  dtype={out['dtype'].__name__}")</code></pre>
+    <div class="explain">El script imprime los detalles del TFLite generado para inspección manual. Para verificación más rigurosa <code>prueba_modelo.py</code> identifica automáticamente cada cabeza por la dimensión del último eje:</div>
+<pre class="code-block"><code>for od in self.output_details:
+    last_dim = int(od["shape"][-1])
+    if last_dim == len(self.species_classes):
+        self.species_idx = od["index"]
+    elif last_dim == len(self.edible_classes):
+        self.edible_idx = od["index"]</code></pre>
+    <div class="reason"><strong>Por qué importa identificar las cabezas:</strong> al convertir a TFLite el orden de las salidas no está garantizado. El wrapper FishTFLite hace la inferencia por dimensiones (5 vs 2) en lugar de por orden, evitando bugs cuando se actualiza el modelo.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-list-numbers" aria-hidden="true"></i>
+      <h3>El orden de <code>class_names.txt</code> debe coincidir con Kotlin</h3>
+      <span class="badge badge-advanced">Avanzado</span>
+    </div>
+<pre class="code-block"><code>CLASSES = sorted(DATA_DIRS.keys())   # alfabetico siempre
+# ['Huachinango', 'Otras', 'Robalo', 'Sierra', 'Tilapia']
+
+CLASSES_TXT.write_text("\n".join(CLASSES), encoding="utf-8")
+EDIBLE_TXT.write_text("\n".join(EDIBLE_CLASSES), encoding="utf-8")</code></pre>
+    <div class="explain">
+      <ul>
+        <li>El softmax devuelve un vector de probabilidades cuyo índice <em>i</em> debe interpretarse según el orden de las clases en <code>class_names.txt</code>.</li>
+        <li>Si Kotlin lee <code>class_names.txt</code> y construye una lista <code>["Huachinango","Otras","Robalo","Sierra","Tilapia"]</code>, <code>argmax(probs)=2</code> es Robalo. Si el archivo se desordena, la app diría "Huachinango" cuando el modelo predijo Robalo: bug silencioso muy peligroso.</li>
+        <li>Por eso el código siempre usa <code>sorted(DATA_DIRS.keys())</code>: el orden alfabético es determinista y no depende del orden de declaración del diccionario.</li>
+      </ul>
+    </div>
+    <div class="callout"><i class="ti ti-bulb"></i> <strong>Verificación recomendada:</strong> antes de cada release, abrir el TFLite con Netron (visualizador online), revisar que los <code>output_names</code> contengan "species" y "edible", y comparar contra el orden en el archivo <code>assets/class_names.txt</code> de Android.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-copy" aria-hidden="true"></i>
+      <h3>Copia automática a la app Kotlin</h3>
+      <span class="badge badge-basic">Básico</span>
+    </div>
+<pre class="code-block"><code>KOTLIN_APP_ASSETS = Path(
+    r"C:\Users\jebed\AndroidStudioProjects\TrabajoTerminal\app\src\main\assets"
+)
+items = [
+    (TFLITE_FP16, "fish_classifier_float16.tflite"),
+    (CLASSES_TXT, "class_names.txt"),
+    (EDIBLE_TXT,  "edible_names.txt"),
+]
+for src, name in items:
+    shutil.copy2(src, dst)</code></pre>
+    <div class="explain">Después del entrenamiento, los 3 archivos críticos (modelo + dos listas de etiquetas) se copian directamente al directorio <code>assets/</code> de Android Studio. Esto evita el típico bug de "actualicé el modelo pero olvidé regenerar el APK con el nuevo archivo".</div>
+  </div>
+</section>
+
+<!-- =================================================================
+     TAB 8: CONCEPTOS DE IA QUE DEBES DOMINAR
+     ================================================================= -->
+<section class="tab-panel" id="t8">
+  <h2>Conceptos de IA que debes dominar</h2>
+  <p class="panel-intro">Referencia rápida de los conceptos teóricos que aparecen implícitos en el código. Cada tarjeta incluye definición simple, fórmula si aplica, su rol en este proyecto y qué pasaría sin ese mecanismo.</p>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-arrows-left-right" aria-hidden="true"></i>
+      <h3>Backpropagation</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+    <div class="explain">Algoritmo que calcula el gradiente de la pérdida respecto a cada peso aplicando la regla de la cadena de atrás hacia adelante. Es lo que permite que millones de parámetros se ajusten en paralelo a partir de una sola señal escalar (la pérdida).</div>
+    <div class="formula">∂L/∂w_i = ∂L/∂y · ∂y/∂z · ∂z/∂w_i</div>
+    <div class="explain"><strong>Rol en el proyecto:</strong> TensorFlow llama internamente <code>tf.GradientTape</code> en cada <code>model.fit</code>; el algoritmo de backprop calcula los gradientes y Adam los aplica. <strong>Sin él:</strong> no se podría entrenar; las redes profundas con SGD requieren backprop para escalar.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-trending-down" aria-hidden="true"></i>
+      <h3>Gradiente y descenso de gradiente</h3>
+      <span class="badge badge-basic">Básico</span>
+    </div>
+    <div class="explain">El gradiente ∇L es el vector de derivadas parciales que apunta hacia el incremento máximo de la pérdida. El descenso da pasos en dirección opuesta.</div>
+    <div class="formula">w_{t+1} = w_t − η · ∇L(w_t)</div>
+    <div class="explain">Adam (usado en el código) es una variante con momentos adaptativos. <strong>Sin él:</strong> no habría manera de optimizar; con LR muy alto el entrenamiento diverge, con LR muy bajo se queda atascado.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-percentage" aria-hidden="true"></i>
+      <h3>Softmax</h3>
+      <span class="badge badge-basic">Básico</span>
+    </div>
+    <div class="formula">softmax(z_i) = exp(z_i) / Σ_j exp(z_j)</div>
+    <div class="explain">Transforma un vector de logits en una distribución de probabilidad (suma = 1, todos ≥ 0). En el proyecto aparece dos veces: <code>Dense(NUM_CLASSES, activation="softmax")</code> en la cabeza species y <code>Dense(NUM_EDIBLE, activation="softmax")</code> en la cabeza edible.</div>
+    <div class="explain"><strong>Sin softmax:</strong> las salidas serían logits sin interpretación probabilística; no se podría usar cross-entropy ni umbralizar la confianza. La cabeza edible podría usar sigmoid + binary_crossentropy, pero el proyecto opta por softmax-2 para consistencia.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-x" aria-hidden="true"></i>
+      <h3>Cross-entropy (función de pérdida de clasificación)</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+    <div class="formula">L = − Σ y_true · log(y_pred)</div>
+    <div class="explain"><code>sparse_categorical_crossentropy</code> en el código. "Sparse" significa que <code>y_true</code> es un entero (índice de clase) en lugar de un vector one-hot, lo cual ahorra memoria.</div>
+    <div class="explain"><strong>Rol:</strong> penaliza más fuertemente cuando el modelo está "muy confiado y equivocado" (la log diverge). <strong>Sin ella:</strong> con MSE en clasificación el aprendizaje sería mucho más lento, y los gradientes se saturarían al combinar con softmax.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-droplet-off" aria-hidden="true"></i>
+      <h3>Dropout y otras regularizaciones</h3>
+      <span class="badge badge-basic">Básico</span>
+    </div>
+    <div class="explain">En entrenamiento, <code>Dropout(p)</code> apaga aleatoriamente una fracción p de las neuronas (multiplica por 0 y reescala el resto por 1/(1-p)). En inferencia se desactiva. El proyecto usa Dropout 0.30 y 0.25 en las cabezas.</div>
+    <div class="explain"><strong>Por qué funciona:</strong> obliga a que la red no dependa de neuronas específicas. Equivale a entrenar un ensemble de subredes. <strong>Sin dropout:</strong> sube el overfitting, especialmente con datasets pequeños y modelos grandes como este.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-adjustments-horizontal" aria-hidden="true"></i>
+      <h3>Batch Normalization</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+    <div class="formula">BN(x) = γ · (x − μ_batch) / √(σ²_batch + ε) + β</div>
+    <div class="explain">EfficientNetV2B0 tiene decenas de capas BN dentro del backbone. Estandariza las activaciones (media 0, varianza 1) y luego las reescala con parámetros aprendibles γ y β.</div>
+    <div class="explain"><strong>Cuidado en transfer learning:</strong> en fase 1 (base congelada) se pasa <code>training=False</code> al backbone para que BN use las estadísticas guardadas de ImageNet en lugar de las del batch actual (que serían ruidosas con batch=24). En fase 2 (fine-tuning) se permite que las últimas BN se actualicen suavemente porque su LR es 1e-5.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-layers-intersect" aria-hidden="true"></i>
+      <h3>Depthwise separable convolution (MobileNet)</h3>
+      <span class="badge badge-advanced">Avanzado</span>
+    </div>
+    <div class="explain">Una convolución normal de kernel k×k con C_in → C_out canales tiene C_in × C_out × k² parámetros. La depthwise separable la factoriza en dos: (1) depthwise, una conv k×k <em>por canal</em> (C_in × k²), seguida de (2) pointwise, una conv 1×1 que mezcla canales (C_in × C_out). Total: C_in × (k² + C_out), típicamente 8-9× menos parámetros.</div>
+    <div class="explain"><strong>Quién la usa:</strong> MobileNetV2 la usa en todos sus bloques. <strong>Por qué EfficientNetV2 la mezcla con Fused-MBConv:</strong> depthwise es eficiente en CPU móvil pero <em>no</em> en GPU (mal uso de tensor cores). Fused-MBConv revierte a conv regular en las primeras etapas para ganar velocidad en GPU.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-scale-outline" aria-hidden="true"></i>
+      <h3>Compound scaling (EfficientNet)</h3>
+      <span class="badge badge-advanced">Avanzado</span>
+    </div>
+    <div class="formula">depth = α^φ,  width = β^φ,  resolution = γ^φ, con α·β²·γ² ≈ 2</div>
+    <div class="explain">El paper original de EfficientNet (Tan & Le, 2019) demostró que escalar solo profundidad, solo ancho o solo resolución da rendimientos decrecientes. Escalar las tres con un coeficiente común φ produce modelos más eficientes a igual cómputo.</div>
+    <div class="explain"><strong>Rol:</strong> B0 es φ=0, B7 es φ=2. Por eso B7 tiene 17× más parámetros que B0 pero también requiere imágenes de 600 px. En este proyecto se eligió B0 por el balance precisión/velocidad para móvil.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-binary" aria-hidden="true"></i>
+      <h3>Multi-task loss weighting</h3>
+      <span class="badge badge-advanced">Avanzado</span>
+    </div>
+    <div class="formula">L_total = Σ_t w_t · L_t</div>
+    <div class="explain">Cuando un modelo predice varias salidas (aquí species + edible), cada tarea aporta su propia pérdida. Los pesos w_t balancean la influencia de cada tarea sobre el gradiente compartido.</div>
+    <div class="explain"><strong>Por qué 1.0 y 0.4:</strong> elegido empíricamente. Alternativa más sofisticada: <em>uncertainty weighting</em> (Kendall et al., 2018) donde los pesos se vuelven parámetros aprendibles. En este proyecto el peso fijo basta porque las dos tareas están relacionadas y la cabeza species es más difícil. <strong>Si se eliminara el peso:</strong> con w_edible=1.0 la cabeza fácil dominaría y degradaría el feature vector para species.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-grain" aria-hidden="true"></i>
+      <h3>Mixed precision (FP16 + FP32)</h3>
+      <span class="badge badge-advanced">Avanzado</span>
+    </div>
+    <div class="explain">Forward y backward pasan por FP16 (16 bits) que es ~2× más rápido en tensor cores; los pesos maestros se guardan en FP32 para evitar pérdida de precisión acumulativa. La capa final se mantiene en FP32 para que el softmax no se sature.</div>
+    <div class="explain"><strong>Rol en el proyecto:</strong> <code>tf.keras.mixed_precision.set_global_policy("mixed_float16")</code> al inicio. Las capas finales tienen <code>dtype="float32"</code> explícito por seguridad. <strong>Sin mixed precision:</strong> el entrenamiento sería ~2× más lento y el batch máximo sería ~12-16 en lugar de 24.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-eye-off" aria-hidden="true"></i>
+      <h3>Sample weights vs class weights</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+    <div class="explain">
+      <ul>
+        <li><strong>Class weight</strong>: un peso por clase, igual para todas las muestras de esa clase.</li>
+        <li><strong>Sample weight</strong>: un peso por muestra individual. El código convierte class weights a sample weights antes del <code>model.fit</code> porque eso permite usar <code>tf.data</code> de manera natural sin pasar <code>class_weight=</code> al fit.</li>
+      </ul>
+    </div>
+    <div class="explain"><strong>Sin estos pesos:</strong> la clase Otras (que es minoritaria incluso después de la augmentación PIL) recibiría poca señal y el modelo aprendería a casi nunca predecirla. Con peso ≈ 2.5 cada muestra de Otras aporta 2.5× más al gradiente, compensando.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-vector-bezier" aria-hidden="true"></i>
+      <h3>Embedding / feature vector</h3>
+      <span class="badge badge-intermediate">Intermedio</span>
+    </div>
+    <div class="explain">El vector de 256 D producido por <code>Dense(256, activation="relu", name="feature_vector")</code> es una representación compacta de la imagen. Dos peces parecidos producen vectores cercanos en ese espacio.</div>
+    <div class="explain"><strong>Uso adicional:</strong> el código guarda <code>feature_extractor.keras</code>, un modelo que produce solo este vector. Sirve para búsqueda visual ("encuéntrame pescados parecidos a este"), clustering, o entrenar un clasificador externo (SVM, k-NN) sin tocar el backbone.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="ti ti-flame" aria-hidden="true"></i>
+      <h3>Weight drift y diagnóstico de transfer learning</h3>
+      <span class="badge badge-advanced">Avanzado</span>
+    </div>
+    <div class="formula">drift_t = ||W_t − W_(t−1)||₂</div>
+    <div class="explain">El callback <code>LiveWeightsCallback</code> calcula la norma L2 de la diferencia entre los pesos de una capa antes y después de cada época. Es la evidencia directa de qué capas están aprendiendo y cuáles permanecen congeladas.</div>
+    <div class="explain"><strong>En el video de defensa:</strong> el heatmap muestra filas oscuras (drift=0) para capas del backbone durante la fase 1, y se "encienden" en la fase 2 cuando se descongelan. Es una manera visual y contundente de demostrar al sinodal que el transfer learning está funcionando como se espera.</div>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function() {
+  // ----- Tabs -----
+  var nav = document.getElementById('tabsNav');
+  if (nav) {
+    nav.addEventListener('click', function(e) {
+      var btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      var tab = btn.getAttribute('data-tab');
+      var btns = nav.querySelectorAll('.tab-btn');
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+      btn.classList.add('active');
+      var panels = document.querySelectorAll('.tab-panel');
+      for (var j = 0; j < panels.length; j++) panels[j].classList.remove('active');
+      var target = document.getElementById(tab);
+      if (target) target.classList.add('active');
+      // Scroll suave al inicio del contenido
+      try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e2) {}
+    });
+  }
+
+  // ----- Preguntas toggle -----
+  var toggles = document.querySelectorAll('.question-toggle');
+  for (var k = 0; k < toggles.length; k++) {
+    toggles[k].addEventListener('click', function(e) {
+      var id = e.currentTarget.getAttribute('data-toggle');
+      var ans = document.getElementById(id);
+      if (!ans) return;
+      var visible = ans.classList.toggle('visible');
+      e.currentTarget.textContent = visible ? 'Ocultar respuesta' : 'Mostrar respuesta';
+    });
+  }
+})();
+</script>

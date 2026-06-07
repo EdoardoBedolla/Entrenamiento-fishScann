@@ -1,0 +1,29 @@
+Model: "fish_classifier_v3"
+________________________________________________________________________________________________________________________
+ Layer (type)                          Output Shape               Param #       Connected to                            
+========================================================================================================================
+ input_image (InputLayer)              [(None, 320, 320, 3)]      0             []                                      
+                                                                                                                        
+ efficientnetv2-b0 (Functional)        (None, 10, 10, 1280)       5919312       ['input_image[0][0]']                   
+                                                                                                                        
+ gap (GlobalAveragePooling2D)          (None, 1280)               0             ['efficientnetv2-b0[0][0]']             
+                                                                                                                        
+ dropout_backbone (Dropout)            (None, 1280)               0             ['gap[0][0]']                           
+                                                                                                                        
+ feature_vector (Dense)                (None, 256)                327936        ['dropout_backbone[0][0]']              
+                                                                                                                        
+ dropout_edible (Dropout)              (None, 256)                0             ['feature_vector[0][0]']                
+                                                                                                                        
+ dropout_species (Dropout)             (None, 256)                0             ['feature_vector[0][0]']                
+                                                                                                                        
+ edible_dense (Dense)                  (None, 64)                 16448         ['dropout_edible[0][0]']                
+                                                                                                                        
+ species (Dense)                       (None, 5)                  1285          ['dropout_species[0][0]']               
+                                                                                                                        
+ edible (Dense)                        (None, 2)                  130           ['edible_dense[0][0]']                  
+                                                                                                                        
+========================================================================================================================
+Total params: 6,265,111
+Trainable params: 345,799
+Non-trainable params: 5,919,312
+________________________________________________________________________________________________________________________
